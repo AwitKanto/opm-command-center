@@ -1,0 +1,117 @@
+/* Local system fonts and CSS artwork keep the site self-contained. */
+:root {
+  color-scheme: dark;
+  --lime: #bcfa58;
+  --text: #f5f7f3;
+  --muted: #b3bbb6;
+  --line: #303530;
+  --panel: #171a18;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #101211;
+  color: var(--text);
+  font: 1rem/1.65 "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(1160px, 90%); margin-inline: auto }
+a { color: var(--lime); text-underline-offset: .22em; overflow-wrap: anywhere }
+a:hover { color: white }
+a:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px }
+.skip { position: absolute; left: 5%; top: -6rem; padding: .5rem; background: #101211; z-index: 2 }
+.skip:focus { top: 1rem }
+header { border-bottom: 1px solid var(--line) }
+.bar, .brand, nav, .actions, .actions a, .label { display: flex; align-items: center }
+.bar { justify-content: space-between; gap: 1.25rem; padding-block: 1.35rem }
+.brand, nav a, footer a, .actions a { text-decoration: none }
+.brand { gap: .8rem; color: white; font-size: 1.08rem; letter-spacing: -.035em; font-weight: 700 }
+.brand svg { color: var(--lime); flex: none }
+nav { gap: clamp(1rem, 3vw, 2.6rem); font-size: .93rem; font-weight: 600 }
+nav a, footer a, footer, p { color: var(--muted) }
+nav [aria-current], em, .label { color: var(--lime); font-style: normal }
+nav a:hover, footer a:hover { text-decoration: underline }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.04em }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 2%; padding-block: clamp(3.5rem, 6.2vw, 6rem) }
+.label { font: 700 .76rem/1.55 Consolas, monospace; text-transform: uppercase; letter-spacing: .12em; gap: .8rem }
+.label::before { content: ""; width: 2rem; height: 2px; background: currentColor }
+h1 { font-size: clamp(2.4rem, 6.1vw, 5rem); line-height: 1; letter-spacing: -.065em; margin: .3em 0 }
+.lead { font-size: clamp(1.05rem, 1.5vw, 1.22rem); max-width: 49ch; line-height: 1.55 }
+.actions { gap: .85rem; margin-top: 2rem; flex-wrap: wrap }
+.actions a {
+  padding: .78rem 1.17rem;
+  border: 1px solid #4a504b;
+  border-radius: .65rem;
+  color: white;
+  font-size: .95rem;
+  font-weight: 650;
+  gap: 1.25rem;
+}
+.actions span { font-size: 1.3rem; line-height: 1 }
+.actions a:first-child { background: var(--lime); color: #11150d; border-color: transparent }
+.actions a:hover { border-color: var(--lime); color: var(--lime) }
+.actions a:first-child:hover { background: #d3ff91; color: #11150d }
+.art { position: relative; display: grid; place-items: center; color: var(--lime); background: radial-gradient(ellipse, #adff4226, transparent 70%) }
+.art svg { width: 100% }
+.record {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-radial-gradient(circle, transparent 0 2px, #fff1 2px 3px, #0005 3px 4px),
+    conic-gradient(from 35deg, #101110, #353a36 13%, #111312 23%, #080908 38%, #474d47 51%, #121413 63%, #060806 80%, #303630 94%, #101110);
+  box-shadow: inset 0 0 0 5px #080908, 0 0 0 1px #5a6258, 0 18px 36px #0007;
+}
+.record div {
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 5%;
+  background: radial-gradient(circle, #111 5%, transparent 6%, transparent 64%, #25301755 65%, transparent 66%), var(--lime);
+  font: 1000 clamp(.72rem, 1.6vw, 1.4rem)/1 system-ui, sans-serif;
+  letter-spacing: -.06em;
+  color: #111;
+  transform: rotate(-16deg);
+  box-shadow: 0 0 0 9px #101210, 0 0 0 10px #343934;
+}
+.workflow, .access, footer { border-top: 1px solid var(--line) }
+.workflow, .access { padding-block: 3.25rem }
+h2 { font-size: clamp(1.6rem, 2.5vw, 2.1rem) }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.65rem }
+.cards article { border: 1px solid var(--line); background: var(--panel); border-radius: 1rem; padding: clamp(1.25rem, 2vw, 2rem) }
+.cards svg { width: 2rem; stroke: var(--lime); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none }
+h3 { font-size: 1.32rem; margin: 1rem 0 .7rem }
+.access p { max-width: 83ch; margin-top: 1rem }
+footer .bar { font-size: .89rem; padding-block: 2rem; flex-wrap: wrap }
+.document { max-width: 760px; margin: auto; padding-block: clamp(3rem, 7vw, 6rem); overflow-wrap: anywhere }
+.document h1 { font-size: clamp(2.55rem, 6vw, 4.5rem) }
+.document .lead { max-width: none; color: var(--text); margin-top: 2rem }
+.document h2 { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--line); font-size: 1.5rem }
+.document p + p, .document h2 + p { margin-top: 1rem }
+.date { font-size: .9rem }
+strong { color: var(--text) }
+code { font-size: .93em }
+@media (max-width: 800px) {
+  .bar { flex-direction: column; gap: 1rem }
+  nav { gap: 1.5rem; flex-wrap: wrap; justify-content: center }
+  .hero, .cards { grid-template-columns: 1fr }
+  .hero { gap: 2rem; padding-block: 3rem 2rem }
+  .art { width: min(100%, 420px); margin: auto }
+  .record div { font-size: 1rem }
+  h1 { font-size: clamp(2rem, 9.45vw, 4.2rem) }
+  .actions a { gap: .55rem; font-size: .87rem; padding: .75rem .85rem }
+  .workflow, .access { padding-block: 2rem }
+  .brand { font-size: 1rem }
+  nav { gap: .8rem 1.1rem; font-size: .85rem }
+}
+@media (max-width: 380px) {
+  .actions a { width: 100%; justify-content: space-between }
+  .brand { font-size: .9rem; gap: .5rem }
+  nav { font-size: .79rem; gap: .7rem }
+}
